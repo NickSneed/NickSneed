@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import Img from '@/js/components/Img.js';
 import str from '@/js/utils/strings.js';
-import { useUser } from '@/js/context/UserContext.js';
 
 // Import images
 import logo from '@/img/svg/ns-logo.svg';
@@ -14,7 +13,6 @@ const Stars = lazy(() => import('@/js/components/Stars.js'));
 
 // Intro component
 const Intro = () => {
-    const { userID } = useUser();
     const textRef = useRef(null);
 
     useEffect(() => {
@@ -47,7 +45,7 @@ const Intro = () => {
                     />
                 </div>
                 <h1>{str('introH1')}</h1>
-                <p>{str('introTxt', false, [userID])}</p>
+                <p>{str('introTxt', false)}</p>
             </div>
             <div className={styles.stars}>
                 <Suspense>
