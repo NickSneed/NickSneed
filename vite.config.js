@@ -34,15 +34,6 @@ export default defineConfig({
             '@': path.resolve(__dirname, 'src')
         }
     },
-    css: {
-        modules: {
-            generateScopedName: '[name]__[local]--[hash:base64:5]'
-        }
-    },
-    build: {
-        outDir: 'dist',
-        sourcemap: true
-    },
     server: {
         port: 3000,
         open: false,
