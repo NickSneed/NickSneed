@@ -30,7 +30,7 @@
         "file-loader": "^6.2.0",
         "gh-pages": "^6.2.0",
         "globals": "^15.14.0",
-        "html-webpack-plugin": "^5.6.3",
+        "html-webpack-plugin": "^5.6.8",
         "jest": "^30.5.2",
         "jest-environment-jsdom": "^30.5.2",
         "mini-css-extract-plugin": "^2.10.2",
@@ -55,6 +55,7 @@
     },
     "overrides": {
         "minimatch": ">=11.0.8",
-        "glob": ">=14.0.6"
+        "glob": ">=14.0.6",
+        "css-what": ">=8.1.0"
     }
 }
