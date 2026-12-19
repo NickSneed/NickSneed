@@ -2,7 +2,6 @@ import Img from '@/js/components/Img.js';
 import SocialTile from '@/js/components/SocialTile.js';
 import SpaceLaunches from '@/js/components/SpaceLauches.js';
 import str from '@/js/utils/strings.js';
-import { useUser } from '@/js/context/UserContext.js';
 
 // Import images
 import familyImg from '@/img/comp/family.png';
