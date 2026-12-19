@@ -1,38 +1,34 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { defineConfig, transformWithOxc } from 'vite';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const jsxInJsPlugin = () => ({
-    name: 'jsx-in-js',
-    enforce: 'pre',
-    async transform(code, id) {
-        if (!/\/src\/.*\.js$/.test(id.replace(/\\/g, '/'))) return null;
-        return transformWithOxc(code, id, { lang: 'jsx' });
-    }
-});
-
-const htmlEnvPlugin = () => ({
-    name: 'html-env-plugin',
-    transformIndexHtml(html, ctx) {
-        const isProduction = ctx.bundle != null;
-        return html
-            .replace('%TITLE_PREFIX%', isProduction ? '' : 'Test - ')
-            .replace('%CSP_EVAL%', isProduction ? '' : " 'unsafe-eval'");
-    }
-});
+function htmlTransformPlugin() {
+    let isProduction = false;
+    return {
+        name: 'html-transform',
+        configResolved(config) {
+            isProduction = config.mode === 'production';
+        },
+        transformIndexHtml(html) {
+            const title = isProduction
+                ? 'Nick Sneed | Web Developer & Designer'
+                : 'Test - Nick Sneed | Web Developer & Designer';
+            const csp = isProduction
+                ? `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fdo.rocketlaunch.live/;">`
+                : `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fdo.rocketlaunch.live/;">`;
+            return html
+                .replace('<title>Nick Sneed | Web Developer & Designer</title>', `<title>${title}</title>`)
+                .replace('</head>', `    ${csp}\n</head>`);
+        }
+    };
+}
 
 export default defineConfig({
-    plugins: [
-        jsxInJsPlugin(),
-        react({
-            include: /\.(js|jsx)$/
-        }),
-        htmlEnvPlugin()
-    ],
+    plugins: [react(), htmlTransformPlugin()],
     resolve: {
         alias: {
             '@': path.resolve(__dirname, 'src')
@@ -41,13 +37,6 @@ export default defineConfig({
     css: {
         modules: {
             generateScopedName: '[name]__[local]--[hash:base64:5]'
-        }
-    },
-    optimizeDeps: {
-        rolldownOptions: {
-            moduleTypes: {
-                '.js': 'jsx'
-            }
         }
     },
     build: {

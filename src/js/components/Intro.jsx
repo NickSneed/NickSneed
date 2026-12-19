@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import Img from '@/js/components/Img.js';
+import Img from '@/js/components/Img.jsx';
 import str from '@/js/utils/strings.js';
 
 // Import images
@@ -9,7 +9,7 @@ import backgroundImage from '@/img/comp/back.jpg';
 import * as styles from './Intro.module.css';
 
 // Lazy load the Stars component
-const Stars = lazy(() => import('@/js/components/Stars.js'));
+const Stars = lazy(() => import('@/js/components/Stars.jsx'));
 
 // Intro component
 const Intro = () => {

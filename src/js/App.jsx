@@ -2,8 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 import { HashRouter, Routes, Route } from 'react-router-dom';
-import Layout from '@/js/pages/Layout.js';
-import Home from '@/js/pages/Home.js';
+import Layout from '@/js/pages/Layout.jsx';
+import Home from '@/js/pages/Home.jsx';
 
 // Import global styles
 import '@/styles/global.css';

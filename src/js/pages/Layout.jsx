@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import Footer from '@/js/components/Footer.js';
+import Footer from '@/js/components/Footer.jsx';
 
 const Layout = () => {
     return (

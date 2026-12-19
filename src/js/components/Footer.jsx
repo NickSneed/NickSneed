@@ -1,5 +1,5 @@
-import Img from '@/js/components/Img.js';
-import Copy from '@/js/components/Copy.js';
+import Img from '@/js/components/Img.jsx';
+import Copy from '@/js/components/Copy.jsx';
 import str from '@/js/utils/strings.js';
 
 // Import images

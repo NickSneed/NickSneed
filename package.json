@@ -2,7 +2,7 @@
     "name": "nicksneed",
     "version": "1.0.0",
     "type": "module",
-    "main": "src/js/App.js",
+    "main": "src/js/App.jsx",
     "scripts": {
         "test": "eslint src/js/ && vitest run",
         "build": "npm run optimize-images && vite build",

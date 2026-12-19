@@ -1,4 +1,4 @@
-import Img from '@/js/components/Img.js';
+import Img from '@/js/components/Img.jsx';
 import PropTypes from 'prop-types';
 import * as styles from './SocialTile.module.css';
 

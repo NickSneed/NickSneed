@@ -1,6 +1,6 @@
-import { UserProvider } from '@/js/context/UserContext.js';
-import Intro from '@/js/components/Intro.js';
-import Main from '@/js/components/Main.js';
+import { UserProvider } from '@/js/context/UserContext.jsx';
+import Intro from '@/js/components/Intro.jsx';
+import Main from '@/js/components/Main.jsx';
 
 const Home = () => {
     const home = (

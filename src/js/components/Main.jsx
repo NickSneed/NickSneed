@@ -1,6 +1,6 @@
-import Img from '@/js/components/Img.js';
-import SocialTile from '@/js/components/SocialTile.js';
-import SpaceLaunches from '@/js/components/SpaceLauches.js';
+import Img from '@/js/components/Img.jsx';
+import SocialTile from '@/js/components/SocialTile.jsx';
+import SpaceLaunches from '@/js/components/SpaceLauches.jsx';
 import str from '@/js/utils/strings.js';
 
 // Import images
