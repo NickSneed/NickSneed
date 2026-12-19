@@ -11,8 +11,7 @@ const strings = {
         Creation of visually appealing and responsive websites. 
         Combination of design principles and technological expertise. 
         Development of user-centric online experiences.`,
-    socialTileInsta: ([userID]) =>
-        `<p>
+    socialTileInsta: `<p>
             <i>Objective</i><br>
             Nostalgia induction via digital media platform 'Instagram'.
         </p>
@@ -25,12 +24,11 @@ const strings = {
             Limited color spectrum mirroring aesthetic of Game Boy Camera.
         </p>
         <p>
-            Please enjoy this nostalgic media ${userID}.
+            Please enjoy this nostalgic media.
         </p>`,
     socialTileInstaAlt: `Funtography`,
     socialTileInstaBt: `Shoot`,
-    socialTileTumblr: ([userID]) =>
-        `<p>
+    socialTileTumblr: `<p>
             <i>Objective</i><br>
             Digital art portfolio.
             Visual representation of aesthetic preferences derived from video game media.
@@ -44,12 +42,11 @@ const strings = {
             Retro digital video games.
         </p>
         <p>
-            Please enjoy this content ${userID}.
+            Please enjoy this content.
         </p>`,
     socialTileTumblrAlt: `Art`,
     socialTileTumblrBt: `View`,
-    socialTileGitHub: ([userID]) =>
-        `<p>
+    socialTileGitHub: `<p>
             <i>Purpose</i><br>
             Code repository.
             Documentation of software development activities.
@@ -62,7 +59,7 @@ const strings = {
             Experimental prototypes.
         </p>
         <p>
-            Please enjoy these computational directives ${userID}.
+            Please enjoy these computational directives.
         </p>`,
     socialTileGitHubAlt: `Code`,
     socialTileGitHubBt: `Play`,

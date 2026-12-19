@@ -15,8 +15,6 @@ import * as styles from './Main.module.css';
 
 // Main component
 const Main = () => {
-    const { userID } = useUser();
-
     // Component HTML
     const html = (
         <div className={styles.main}>
@@ -40,7 +38,7 @@ const Main = () => {
                 <SocialTile
                     img={headerInsta}
                     title={str('socialTileInstaAlt')}
-                    text={str('socialTileInsta', true, [userID])}
+                    text={str('socialTileInsta', true)}
                     link="https://www.instagram.com/bobrumbly/"
                     alt={str('socialTileInstaAlt')}
                     linkTxt={str('socialTileInstaBt')}
@@ -50,7 +48,7 @@ const Main = () => {
                 <SocialTile
                     img={headerTumblr}
                     title={str('socialTileTumblrAlt')}
-                    text={str('socialTileTumblr', true, [userID])}
+                    text={str('socialTileTumblr', true)}
                     link="https://bobrumbly.com"
                     alt={str('socialTileTumblrAlt')}
                     linkTxt={str('socialTileTumblrBt')}
@@ -60,7 +58,7 @@ const Main = () => {
                 <SocialTile
                     img={headerGitHub}
                     title={str('socialTileGitHubAlt')}
-                    text={str('socialTileGitHub', true, [userID])}
+                    text={str('socialTileGitHub', true)}
                     link="https://github.com/NickSneed/"
                     alt={str('socialTileGitHubAlt')}
                     linkTxt={str('socialTileGitHubBt')}
