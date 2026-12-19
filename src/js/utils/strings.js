@@ -3,7 +3,7 @@ import parse from 'html-react-parser';
 // Strings object
 const strings = {
     introH1: `Hello.`,
-    introTxt: `Welcome to my site.`,
+    introTxt: `Welcome to my site. test`,
     introLogoAlt: `Nick Sneed Logo`,
     mainIntro1: `Nick Sneed <br>Web Developer/Designer`,
     mainIntro2: `<i>Location</i><br>O' Fallon, MO`,
