@@ -4,7 +4,7 @@
     "type": "module",
     "main": "src/js/App.js",
     "scripts": {
-        "test": "eslint src/js/ && jest",
+        "test": "eslint src/js/ && vitest run",
         "build": "npm run optimize-images && vite build",
         "optimize-images": "node --no-deprecation build/optimizeImages.js",
         "start": "vite",
@@ -15,22 +15,18 @@
     "license": "ISC",
     "description": "",
     "devDependencies": {
-        "@babel/core": "^7.26.0",
-        "@babel/preset-env": "^7.26.0",
-        "@babel/preset-react": "^7.26.3",
         "@testing-library/jest-dom": "^6.6.3",
         "@testing-library/react": "^16.3.0",
         "@testing-library/user-event": "^14.6.1",
         "@vitejs/plugin-react": "^6.3.1",
-        "babel-jest": "^30.5.2",
         "dotenv": "^16.4.7",
         "eslint": "^9.39.5",
         "eslint-plugin-react": "^7.37.5",
         "globals": "^15.14.0",
-        "jest": "^30.5.2",
-        "jest-environment-jsdom": "^30.5.2",
+        "jsdom": "^31.3.0",
         "tinify": "^1.7.1",
-        "vite": "^8.4.4"
+        "vite": "^8.4.4",
+        "vitest": "^5.1.2"
     },
     "dependencies": {
         "html-react-parser": "^5.2.2",

@@ -1,10 +1,9 @@
-/* global jest, describe, test, expect */
+import { vi, describe, test, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import Img from '@/js/components/Img';
 
 // Mock the react-lazy-load-image-component
-jest.mock('react-lazy-load-image-component', () => ({
+vi.mock('react-lazy-load-image-component', () => ({
     LazyLoadImage: (props) => <img {...props} />
 }));
 

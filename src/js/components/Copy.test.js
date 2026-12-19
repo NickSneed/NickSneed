@@ -1,12 +1,10 @@
-/* global jest, describe, test, expect */
+import { vi, describe, test, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import Copy from '@/js/components/Copy';
 
 // Mock the str utility
-jest.mock('@/js/utils/strings.js', () => ({
-    __esModule: true,
-    default: jest.fn((key, parse, vars) => `mocked copy with ${vars ? vars[0] : ''}`)
+vi.mock('@/js/utils/strings.js', () => ({
+    default: vi.fn((key, parse, vars) => `mocked copy with ${vars ? vars[0] : ''}`)
 }));
 
 const currentYear = new Date().getFullYear();

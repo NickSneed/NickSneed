@@ -1,25 +1,24 @@
-/* global jest, describe, test, expect */
-
+import { vi, describe, test, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import Footer from '@/js/components/Footer';
 
 // Add mocks
-jest.mock('@/js/components/Copy', () => {
-    // eslint-disable-next-line react/display-name
-    return () => <div data-testid="copy-component">Mocked Copy</div>;
-});
-jest.mock('@/js/components/Img');
+vi.mock('@/js/components/Copy', () => ({
+    default: () => <div data-testid="copy-component">Mocked Copy</div>
+}));
+vi.mock('@/js/components/Img', () => ({
+    default: () => null
+}));
 
 // Mock the image imports
-jest.mock('@/img/svg/logo-instagram.svg', () => 'instagram.svg');
-jest.mock('@/img/comp/logo-tumblr.png', () => 'tumblr.png');
-jest.mock('@/img/comp/logo-github.png', () => 'github.png');
-jest.mock('@/img/svg/logo-x.svg', () => 'x.svg');
-jest.mock('@/img/comp/logo-linkedin.png', () => 'linkedin.png');
+vi.mock('@/img/svg/logo-instagram.svg', () => ({ default: 'instagram.svg' }));
+vi.mock('@/img/comp/logo-tumblr.png', () => ({ default: 'tumblr.png' }));
+vi.mock('@/img/comp/logo-github.png', () => ({ default: 'github.png' }));
+vi.mock('@/img/svg/logo-x.svg', () => ({ default: 'x.svg' }));
+vi.mock('@/img/comp/logo-linkedin.png', () => ({ default: 'linkedin.png' }));
 
 // Mock CSS Modules
-jest.mock('./Footer.module.css', () => ({
+vi.mock('./Footer.module.css', () => ({
     footer: 'footer-style',
     footerContainer: 'footer-container-style',
     socialLinks: 'social-links-style',

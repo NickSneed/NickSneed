@@ -58,5 +58,10 @@ export default defineConfig({
         port: 3000,
         open: false,
         allowedHosts: ['nickpc']
+    },
+    test: {
+        environment: 'jsdom',
+        globals: true,
+        setupFiles: './vitest.setup.js'
     }
 });
