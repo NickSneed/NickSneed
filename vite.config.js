@@ -21,7 +21,10 @@ function htmlTransformPlugin() {
                 ? `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fdo.rocketlaunch.live/;">`
                 : `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://fdo.rocketlaunch.live/;">`;
             return html
-                .replace('<title>Nick Sneed | Web Developer & Designer</title>', `<title>${title}</title>`)
+                .replace(
+                    '<title>Nick Sneed | Web Developer & Designer</title>',
+                    `<title>${title}</title>`
+                )
                 .replace('</head>', `    ${csp}\n</head>`);
         }
     };
@@ -36,8 +39,8 @@ export default defineConfig({
     },
     server: {
         port: 3000,
-        open: false,
-        allowedHosts: ['nickpc']
+        host: '0.0.0.0',
+        allowedHosts: true
     },
     test: {
         environment: 'jsdom',
